@@ -1,6 +1,6 @@
 ---
-title: "Показатель умножения матриц равен 9/4"
-description: "Осенью 2026 года ИИ-модель OpenAI доказала, что ω = 9/4, и гипотеза ω = 2 оказалась неверной. Разбираю, откуда берётся 9/4 сверху (умножение многочленов), как устроена нижняя оценка и что из этого уже проверено."
+title: "The Matrix Multiplication Exponent Is 9/4"
+description: "How polynomial multiplication gives the 9/4 upper bound, what the matching lower-bound preprint claims, and how the two results have been checked."
 date: 2026-12-10
 tags: ["Algorithms", "Matrix Multiplication", "Complexity", "AI"]
 readingTime: "15 min"
@@ -14,12 +14,12 @@ draft: false
 .mm94-hidden { display: none !important; }
 </style>
 
-<div class="mm94-switcher not-prose" role="group" aria-label="Язык / Language">
-<button type="button" data-mm94-language="ru" aria-pressed="true">Русский</button>
-<button type="button" data-mm94-language="en" aria-pressed="false">English</button>
+<div class="mm94-switcher not-prose" role="group" aria-label="Language / Язык">
+<button type="button" data-mm94-language="en" lang="en" aria-pressed="true">English</button>
+<button type="button" data-mm94-language="ru" lang="ru" aria-pressed="false">Русский</button>
 </div>
 
-<div data-mm94-content="ru" lang="ru">
+<div data-mm94-content="ru" lang="ru" class="mm94-hidden">
 
 ## Введение
 
@@ -252,7 +252,7 @@ $$(\text{периметр треугольника}) \cdot \log n \;\le\; (\text
 
 </div>
 
-<div data-mm94-content="en" lang="en" class="mm94-hidden">
+<div data-mm94-content="en" lang="en">
 
 ## Introduction
 
@@ -491,10 +491,7 @@ In the previous post, AI saved one multiplication for $4\times 4$, i.e. 2%. A ye
     ru: 'Показатель умножения матриц равен 9/4',
     en: 'The Matrix Multiplication Exponent Is 9/4'
   };
-  var storageKey = 'mm-nine-fourths-post-lang';
   var queryLang = new URL(window.location.href).searchParams.get('lang');
-  var savedLang;
-  try { savedLang = localStorage.getItem(storageKey); } catch (_) {}
 
   function updateToc(lang) {
     document.querySelectorAll('#toc-sidebar-nav .toc-link, #mobile-toc .toc-link').forEach(function (link) {
@@ -508,8 +505,6 @@ In the previous post, AI saved one multiplication for $4\times 4$, i.e. 2%. A ye
   }
 
   function setLang(lang) {
-    if (lang !== 'en') lang = 'ru';
-    try { localStorage.setItem(storageKey, lang); } catch (_) {}
     document.querySelectorAll('[data-mm94-content]').forEach(function (section) {
       section.classList.toggle('mm94-hidden', section.dataset.mm94Content !== lang);
     });
@@ -527,7 +522,7 @@ In the previous post, AI saved one multiplication for $4\times 4$, i.e. 2%. A ye
     }
   }
 
-  setLang(queryLang === 'ru' || queryLang === 'en' ? queryLang : savedLang || 'ru');
+  setLang(queryLang === 'ru' ? 'ru' : 'en');
   document.querySelectorAll('[data-mm94-language]').forEach(function (button) {
     button.addEventListener('click', function () {
       var lang = button.dataset.mm94Language;
